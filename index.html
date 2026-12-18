@@ -318,10 +318,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 767px) { [data-tilt-photo] { animation: float 6s ease-in-out infinite; } }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
-  .pd-reveal { position: absolute; top: 0; left: 50%; width: 50%; height: 220px; background: linear-gradient(135deg, #0d3e90, #032D6E); display: flex; align-items: center; justify-content: center; clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.7,0,.2,1); pointer-events: none; z-index: 1; }
-  .pd-reveal span { font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 1px; transition: opacity .3s ease; }
-  .pd-card.revealed .pd-reveal { clip-path: inset(0 0 0 100%); }
-  .pd-card.revealed .pd-reveal span { opacity: 0; }
 
   .steps { position: relative; }
   .steps-line { position: absolute; z-index: 0; background: linear-gradient(90deg, #E43808, #ff8a5c); border-radius: 3px; transition: transform 1.4s cubic-bezier(.6,0,.2,1); }
@@ -465,7 +461,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (min-width: 700px) { .g-track { gap: 18px; } .g-track .g-rev { flex-basis: 340px; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .pd-reveal { display: none; }
     .g-track { animation: none; }
     .g-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
     .steps .step, .reveal3d { opacity: 1 !important; transform: none !important; }
@@ -812,7 +807,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-impianto-idraulico.webp" alt="Rifacimento impianto idraulico datato in abitazione — Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Rifacimento impianto idraulico</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Impianti idraulici civili</p>
@@ -821,7 +815,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-scarico-intasato.png" alt="Scarico doccia intasato sbloccato — idraulico a Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Sblocco scarico doccia</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Pronto intervento</p>
@@ -830,7 +823,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-pompa-di-calore.webp" alt="Sostituzione vecchio impianto gas con pompa di calore aria-acqua — Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Installazione pompa di calore</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Pompe di calore</p>
@@ -839,7 +831,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-miscelatore-doccia.png" alt="Miscelatore doccia rotto e usurato sostituito — idraulico a Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Sostituzione miscelatore doccia</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Sanitari e rubinetteria</p>
@@ -848,7 +839,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-riscaldamento-pavimento.webp" alt="Installazione riscaldamento a pavimento radiante — idraulico a Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Riscaldamento a pavimento</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Impianti idronici</p>
@@ -857,7 +847,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-rubinetto-lavabo.png" alt="Sostituzione rubinetto lavabo usurato — idraulico a Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Sostituzione rubinetto lavabo</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Sanitari e rubinetteria</p>
@@ -866,7 +855,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-caldaia.png" alt="Sostituzione caldaia vecchia con caldaia a condensazione — Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Sostituzione caldaia</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Caldaie e riscaldamento</p>
@@ -875,7 +863,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-cassetta-wc.webp" alt="Cassetta WC incassata rotta riparata — idraulico a Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Riparazione cassetta WC incassata</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Sanitari e rubinetteria</p>
@@ -884,7 +871,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="pd-card" data-lb tabindex="0" role="button" aria-label="Ingrandisci la foto">
             <img src="pd-tubazioni.webp" alt="Tubazioni vecchie e arrugginite rifatte — idraulico a Sesto San Giovanni" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;object-position:top;display:block;">
-            <span class="pd-reveal" aria-hidden="true"><span>DOPO →</span></span>
             <div style="padding:14px 18px;background:#F2F6FC;border-top:3px solid #032D6E;">
               <p style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#032D6E;margin-bottom:2px;">Rifacimento tubazioni</p>
               <p style="font-family:'Open Sans',sans-serif;font-size:14px;color:#475569;">Impianti idraulici civili</p>
