@@ -92,7 +92,7 @@
     '#lm-cc .lm-opt b{display:block;color:#032D6E}' +
     '#lm-cc .lm-opt span{color:#64748b;font-size:13px}' +
     '#lm-cc [hidden]{display:none!important}' +
-    '@keyframes lm-cc-in{from{opacity:0;transform:translateY(-10px)}}' +
+    '@keyframes lm-cc-in{from{opacity:0;transform:translateY(10px)}}' +
     '#lm-cc .lm-short{display:none}' +
     '@media(min-width:1100px){#lm-cc{top:auto;bottom:108px;right:24px;width:400px;padding:18px}#lm-cc .lm-row button{white-space:nowrap}}' +
     '@media(max-width:600px){#lm-cc{left:8px;right:8px;width:auto;padding:12px 14px;font-size:13px;line-height:1.45}' +
@@ -150,7 +150,7 @@
     root.hidden = false;
     place();
   }
-  // Sotto l'header (sticky) e sopra la barra mobile Chiama/WhatsApp: se lo spazio
+  // Telefono: sopra la barra Chiama/WhatsApp; tablet: sotto l'header. Se lo spazio
   // non basta il banner scorre al suo interno invece di coprire i pulsanti.
   function place() {
     if (!root || root.hidden) return;
@@ -162,10 +162,17 @@
     var h = document.querySelector('header');
     var bar = document.querySelector('.mob-bar');
     var top = Math.max(8, (h ? h.getBoundingClientRect().bottom : 0) + 8);
-    var bottom = window.innerHeight - 8;
-    if (bar && getComputedStyle(bar).display !== 'none') bottom = Math.min(bottom, bar.getBoundingClientRect().top - 8);
+    if (bar && getComputedStyle(bar).display !== 'none') {
+      // telefono: appoggiato subito SOPRA la barra Chiama/WhatsApp, che resta sempre libera
+      var barTop = bar.getBoundingClientRect().top;
+      root.style.top = 'auto';
+      root.style.bottom = (window.innerHeight - barTop + 8) + 'px';
+      root.style.maxHeight = Math.max(160, barTop - 8 - top) + 'px';
+      return;
+    }
+    root.style.bottom = '';
     root.style.top = top + 'px';
-    root.style.maxHeight = Math.max(160, bottom - top) + 'px';
+    root.style.maxHeight = Math.max(160, window.innerHeight - 8 - top) + 'px';
   }
   var raf = 0;
   function placeSoon() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; place(); }); }
