@@ -230,12 +230,6 @@
       requestAnimationFrame(tick);
     });
 
-    // ── Prima/dopo: la tendina scopre il DOPO ─────────────────
-    onVisible(document.querySelectorAll('.pd-card'), { threshold: 0.6 }, function (el, i, instant) {
-      if (instant) el.classList.add('revealed');
-      else setTimeout(function () { el.classList.add('revealed'); }, 350);
-    });
-
     // ── Come lavoro: linea e passi in sequenza ────────────────
     onVisible(document.querySelectorAll('[data-steps]'), { threshold: 0.25 }, function (el) { el.classList.add('in'); });
 
