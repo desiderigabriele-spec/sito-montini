@@ -194,7 +194,7 @@
               '<div class="lp-sos" data-sos hidden>' +
                 '<p><b>Per un\'emergenza fai prima a chiamarmi:</b> se sono libero rispondo subito.</p>' +
                 '<p>Intanto, se c\'è una perdita, chiudi il rubinetto generale dell\'acqua.</p>' +
-                '<a class="lp-btn" href="' + TEL + '" data-sos-call>📞 Chiama ' + PHONE + '</a>' +
+                '<a class="lp-btn" href="' + TEL + '">📞 Chiama ' + PHONE + '</a>' +
                 '<button type="button" class="lp-btn lp-ghost" data-go="3">Preferisco lasciarti il numero</button>' +
               '</div>' +
             '</div>' +
@@ -337,7 +337,6 @@
     if (t.closest('[data-next4]')) { next4(); return; }
     var g = t.closest('[data-go]');
     if (g) { go(+g.getAttribute('data-go')); return; }
-    if (t.closest('[data-sos-call]')) { track('popup_call_click', {}); return; }
     if (t.closest('[data-close]')) close(true);
   }
 

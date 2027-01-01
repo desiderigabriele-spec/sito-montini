@@ -9,10 +9,15 @@
   // Un tap sul numero apre il dialer, ma spesso la persona annulla subito.
   // Se la pagina resta nascosta almeno 15 secondi consideriamo la chiamata
   // avvenuta e mandiamo 'chiamata_confermata' a GTM (e Contact a Meta).
+  // Il tocco vale come contatto per Google una volta per visita (window.lmContatto).
+  // stopPropagation: Tag Manager ha un suo attivatore sui link tel: che conterebbe ogni
+  // tocco, anche dieci di fila. La telefonata parte lo stesso.
   var MIN_CALL_MS = 15000, telClickAt = null;
-  document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('a[href^="tel:"]')) telClickAt = Date.now();
-  });
+  window.addEventListener('click', function (e) {
+    if (!(e.target.closest && e.target.closest('a[href^="tel:"]'))) return;
+    telClickAt = Date.now();
+    if (window.lmContatto) { e.stopPropagation(); window.lmContatto('telefono', 'click_telefono'); }
+  }, true);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible' || telClickAt === null) return;
     var elapsed = Date.now() - telClickAt;

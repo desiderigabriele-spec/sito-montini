@@ -47,20 +47,23 @@
     window.fbq('track', name, params || {});
   };
 
-  // Contatti per Google. Google Ads importa da GA4 l'evento 'conversion_event_contact':
-  // Tag Manager lo manda da solo ai tocchi sul numero di telefono, qui si aggiungono
-  // WhatsApp e moduli. Ogni metodo conta una volta per visita. 'dettaglio' è un secondo
-  // evento, solo per distinguere i contatti nei rapporti di GA4.
+  // Contatti per Google. Google Ads importa da GA4 l'evento 'conversion_event_contact' e
+  // ne conta ogni invio (impostazione non modificabile via API): qui parte una sola volta
+  // per visita, anche se la persona tocca più volte o usa più canali.
+  // 'dettaglio' (click_telefono, click_whatsapp, modulo_inviato) parte una volta per canale
+  // e serve solo a distinguere i contatti nei rapporti di GA4.
   // Rispetta il Consent Mode: senza consenso Google riceve solo segnali senza cookie.
   var GA4_ID = 'G-J8X141BT2D';
-  window.lmContatto = function (metodo, dettaglio) {
-    var k = 'lm_contatto_' + metodo;
+  function primaVolta(k) {
     try {
-      if (sessionStorage.getItem(k)) return;
+      if (sessionStorage.getItem(k)) return false;
       sessionStorage.setItem(k, '1');
     } catch (e) {}
-    gtag('event', dettaglio, { send_to: GA4_ID });
-    gtag('event', 'conversion_event_contact', { send_to: GA4_ID, metodo: metodo });
+    return true;
+  }
+  window.lmContatto = function (metodo, dettaglio) {
+    if (primaVolta('lm_contatto_' + metodo)) gtag('event', dettaglio, { send_to: GA4_ID });
+    if (primaVolta('lm_contatto')) gtag('event', 'conversion_event_contact', { send_to: GA4_ID, metodo: metodo });
   };
 
   function apply(c) {
