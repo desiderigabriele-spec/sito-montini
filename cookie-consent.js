@@ -47,6 +47,22 @@
     window.fbq('track', name, params || {});
   };
 
+  // Contatti per Google. Google Ads importa da GA4 l'evento 'conversion_event_contact':
+  // Tag Manager lo manda da solo ai tocchi sul numero di telefono, qui si aggiungono
+  // WhatsApp e moduli. Ogni metodo conta una volta per visita. 'dettaglio' è un secondo
+  // evento, solo per distinguere i contatti nei rapporti di GA4.
+  // Rispetta il Consent Mode: senza consenso Google riceve solo segnali senza cookie.
+  var GA4_ID = 'G-J8X141BT2D';
+  window.lmContatto = function (metodo, dettaglio) {
+    var k = 'lm_contatto_' + metodo;
+    try {
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+    } catch (e) {}
+    gtag('event', dettaglio, { send_to: GA4_ID });
+    gtag('event', 'conversion_event_contact', { send_to: GA4_ID, metodo: metodo });
+  };
+
   function apply(c) {
     if (c.marketing) loadPixel(); else revokePixel();
     var a = c.analytics ? 'granted' : 'denied';
@@ -197,10 +213,12 @@
     if (t) { e.preventDefault(); open(); }
   });
 
-  // Click su WhatsApp -> evento Contact per Meta (la chiamata arriva da index.html)
+  // Click su WhatsApp -> Google (conversione) e Meta (Contact). La chiamata è in site.js
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"]');
-    if (a) window.lmTrack('Contact', { method: 'whatsapp' });
+    if (!a) return;
+    window.lmContatto('whatsapp', 'click_whatsapp');
+    window.lmTrack('Contact', { method: 'whatsapp' });
   }, true);
 
   function init() {
