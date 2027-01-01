@@ -114,7 +114,7 @@ h3{font-size:18.5px;line-height:1.35;color:#032D6E;margin:24px 0 4px}
 .bc li+li::before{content:"›";margin-right:7px}
 .bc a{color:#fff}
 .lead{font-size:clamp(17.5px,2.2vw,20px);line-height:1.65;max-width:42em;margin:16px 0 24px;color:rgba(255,255,255,.95)}
-.lead b,.lead strong{color:#fff}
+.lead b,.lead strong{color:#fff;white-space:nowrap}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 26px;border-radius:8px;font-weight:700;font-size:16.5px;line-height:1.2;text-decoration:none;color:#fff;background:#D13206;transition:transform .18s ease,filter .18s ease}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
@@ -133,6 +133,8 @@ main>section:not(.alt):not(.end):not(.pg-hero)+section:not(.alt):not(.end){paddi
 .eyebrow{font-size:12px;font-weight:700;color:#D13206;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
 main p,main ul,main ol,main dl{max-width:44em}
 main p+p,main ul+p,main ol+p,main p+ul,main p+ol{margin-top:12px}
+main .tw+p,main .tw+ul,main .tw+ol{margin-top:14px}
+.nw{white-space:nowrap}
 main section ul,main section ol{padding-left:22px}
 main li{margin:7px 0}
 .bc ol,.chips{padding-left:0!important}

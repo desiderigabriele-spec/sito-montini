@@ -168,7 +168,7 @@
         '<div class="lp-head">' +
           '<div class="lp-av"><img src="/luigi-avatar.webp" alt="Luigi, il tuo idraulico" width="62" height="62"><i aria-hidden="true">👋</i></div>' +
           '<div><p class="lp-hi">Ciao, sono Luigi</p>' +
-          '<p class="lp-sub">Il tuo idraulico di fiducia da 40 anni<br><span class="lp-stars">★★★★★</span> 4,9 su Google</p></div>' +
+          '<p class="lp-sub">Il tuo idraulico di fiducia da 40 anni<br><span class="lp-stars">★★★★★</span> 5,0 su Google</p></div>' +
           '<button type="button" class="lp-x" data-close aria-label="Chiudi">×</button>' +
         '</div>' +
         '<div class="lp-prog" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>' +

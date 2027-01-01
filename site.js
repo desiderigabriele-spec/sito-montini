@@ -246,7 +246,7 @@
       d.querySelector('summary').addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); });
     });
 
-    // ── Numeri che si riempiono (4,9 e 40) ───────────────────
+    // ── Numeri che si riempiono (5,0 e 40) ───────────────────
     onVisible(document.querySelectorAll('[data-count-to]'), { threshold: 0.6 }, function (el, i, instant) {
       var to = parseFloat(el.getAttribute('data-count-to')), dec = parseInt(el.getAttribute('data-dec') || '0', 10);
       function fmt(v) { return v.toFixed(dec).replace('.', ','); }
