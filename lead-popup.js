@@ -64,7 +64,7 @@
     '#lm-pop .lp-head{position:relative;display:flex;align-items:center;gap:14px;padding:22px 56px 20px 22px;background:linear-gradient(135deg,#0d3e90 0%,#032D6E 60%,#011848 100%);color:#fff;border-radius:22px 22px 0 0}' +
     '#lm-pop .lp-av{position:relative;flex-shrink:0;width:62px;height:62px}' +
     '#lm-pop .lp-av img{width:62px;height:62px;border-radius:50%;border:3px solid #fff;display:block;object-fit:cover}' +
-    '#lm-pop .lp-av i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#E43808;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;animation:lp-wave 1.6s ease-in-out .6s 2}' +
+    '#lm-pop .lp-av i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#D13206;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;animation:lp-wave 1.6s ease-in-out .6s 2}' +
     '#lm-pop .lp-hi{font:700 21px/1.15 Oswald,"Open Sans",sans-serif;letter-spacing:.2px}' +
     '#lm-pop .lp-sub{font-size:13px;opacity:.85;margin-top:3px;line-height:1.4}' +
     '#lm-pop .lp-stars{color:#FBBF24;letter-spacing:1px}' +
@@ -72,7 +72,7 @@
     '#lm-pop .lp-x:hover{background:rgba(255,255,255,.28);transform:rotate(90deg)}' +
     '#lm-pop .lp-prog{display:flex;gap:6px;padding:16px 22px 0}' +
     '#lm-pop .lp-prog span{flex:1;height:5px;border-radius:5px;background:#e2e8f0;overflow:hidden}' +
-    '#lm-pop .lp-prog span b{display:block;height:100%;width:0;background:linear-gradient(90deg,#E43808,#ff7a45);border-radius:5px;transition:width .45s ease}' +
+    '#lm-pop .lp-prog span b{display:block;height:100%;width:0;background:linear-gradient(90deg,#D13206,#ff7a45);border-radius:5px;transition:width .45s ease}' +
     '#lm-pop .lp-body{padding:18px 22px 22px}' +
     '#lm-pop .lp-step{animation:lp-step .38s ease both}' +
     '#lm-pop .lp-step[hidden]{display:none}' +
@@ -89,7 +89,7 @@
     '#lm-pop .lp-sos{margin-top:14px;padding:16px;border-radius:14px;background:#fff4ef;border:1.5px solid #fbd0c0;animation:lp-step .35s ease both}' +
     '#lm-pop .lp-sos p{font-size:14.5px;line-height:1.5;color:#7c2d12}' +
     '#lm-pop .lp-sos p+p{margin-top:6px;font-size:13.5px}' +
-    '#lm-pop .lp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:14px;padding:0 18px;border:0;border-radius:12px;background:#E43808;color:#fff;font:700 16.5px/1 "Open Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 20px rgba(228,56,8,.32);transition:transform .15s,box-shadow .15s,filter .15s}' +
+    '#lm-pop .lp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:14px;padding:0 18px;border:0;border-radius:12px;background:#D13206;color:#fff;font:700 16.5px/1 "Open Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 20px rgba(228,56,8,.32);transition:transform .15s,box-shadow .15s,filter .15s}' +
     '#lm-pop .lp-btn:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 10px 26px rgba(228,56,8,.38)}' +
     '#lm-pop .lp-btn:disabled{opacity:.7;cursor:wait;transform:none}' +
     '#lm-pop .lp-btn.lp-ghost{background:#fff;color:#032D6E;border:2px solid #032D6E;box-shadow:none}' +
@@ -98,7 +98,7 @@
     '#lm-pop .lp-f input,#lm-pop .lp-f textarea{width:100%;padding:14px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#1e293b;font:16px/1.4 "Open Sans",system-ui,sans-serif;transition:border-color .18s,box-shadow .18s}' +
     '#lm-pop .lp-f input:focus,#lm-pop .lp-f textarea:focus{outline:0;border-color:#032D6E;box-shadow:0 0 0 4px rgba(3,45,110,.12)}' +
     '#lm-pop .lp-f textarea{resize:vertical;min-height:70px}' +
-    '#lm-pop .lp-gl{font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#E43808;margin:14px 0 8px}' +
+    '#lm-pop .lp-gl{font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#D13206;margin:14px 0 8px}' +
     '#lm-pop .lp-gl:first-of-type{margin-top:0}' +
     '#lm-pop .lp-other{display:block;margin:8px auto 0}' +
     '#lm-pop .lp-seg.lp-seg2{grid-template-columns:1fr 1fr}' +
@@ -116,14 +116,14 @@
     '#lm-pop .lp-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}' +
     '#lm-pop .lp-link{border:0;background:none;padding:8px 0;color:#64748b;font:600 14px "Open Sans",system-ui,sans-serif;text-decoration:underline;cursor:pointer}' +
     '#lm-pop .lp-trust{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:12.5px;color:#475569}' +
-    '#lm-pop .lp-trust span::before{content:"✓ ";color:#16a34a;font-weight:700}' +
+    '#lm-pop .lp-trust span::before{content:"✓ ";color:#0F7A3D;font-weight:700}' +
     '#lm-pop .lp-me{text-align:center;font-size:13px;color:#64748b;margin-top:10px}' +
     '#lm-pop .lp-ok{text-align:center;padding:6px 0 4px}' +
     '#lm-pop .lp-ok svg{width:84px;height:84px;display:block;margin:0 auto 12px}' +
     '#lm-pop .lp-ok circle{stroke:#16a34a;stroke-width:5;fill:#ecfdf3;stroke-dasharray:252;stroke-dashoffset:252;animation:lp-draw .6s ease forwards}' +
     '#lm-pop .lp-ok path{stroke:#16a34a;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:lp-draw .35s ease .5s forwards}' +
     '#lm-pop .lp-ok .lp-p{margin-bottom:6px}' +
-    '#lm-pop button:focus-visible,#lm-pop a:focus-visible{outline:3px solid #E43808;outline-offset:2px}' +
+    '#lm-pop button:focus-visible,#lm-pop a:focus-visible{outline:3px solid #D13206;outline-offset:2px}' +
     '@keyframes lp-fade{from{opacity:0}}' +
     '@keyframes lp-in{from{opacity:0;transform:translateY(24px) scale(.96)}}' +
     '@keyframes lp-step{from{opacity:0;transform:translateX(18px)}}' +
@@ -166,9 +166,9 @@
       '<div class="lp-bg" data-close></div>' +
       '<div class="lp-card">' +
         '<div class="lp-head">' +
-          '<div class="lp-av"><img src="luigi-avatar.webp" alt="Luigi, il tuo idraulico" width="62" height="62"><i aria-hidden="true">👋</i></div>' +
+          '<div class="lp-av"><img src="/luigi-avatar.webp" alt="Luigi, il tuo idraulico" width="62" height="62"><i aria-hidden="true">👋</i></div>' +
           '<div><p class="lp-hi">Ciao, sono Luigi</p>' +
-          '<p class="lp-sub">Il tuo idraulico di fiducia da 40 anni<br><span class="lp-stars">★★★★★</span> 4,9 su Google</p></div>' +
+          '<p class="lp-sub">Il tuo idraulico di fiducia da 40 anni<br><span class="lp-stars">★★★★★</span> 5,0 su Google</p></div>' +
           '<button type="button" class="lp-x" data-close aria-label="Chiudi">×</button>' +
         '</div>' +
         '<div class="lp-prog" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>' +
@@ -244,7 +244,7 @@
               '</div>' +
               '<textarea name="note" rows="2" placeholder="Vuoi aggiungere qualcosa? (facoltativo)" aria-label="Note"></textarea>' +
               '<input class="lp-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-              '<p class="lp-priv">Uso i tuoi dati solo per contattarti. <a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a></p>' +
+              '<p class="lp-priv">Uso i tuoi dati solo per contattarti. <a href="/privacy.html" target="_blank" rel="noopener">Informativa privacy</a></p>' +
               '<button type="submit" class="lp-btn">Richiedi il preventivo 📩</button>' +
               '<p class="lp-err" data-err role="alert" hidden></p>' +
             '</form>' +
