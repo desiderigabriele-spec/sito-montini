@@ -101,37 +101,65 @@
       });
     }
 
-    // ── Prima / dopo: frecce, contatore, ciclico ──────────────
-    var wrap = document.getElementById('pd-carousel-wrapper');
-    var cards = wrap ? wrap.querySelectorAll('.pd-card') : [];
-    var count = document.querySelector('[data-pd-count]');
-    function step() { return cards.length ? cards[0].offsetWidth + 20 : 0; }
-    function current() { return Math.round(wrap.scrollLeft / (step() || 1)); }
-    function maxLeft() { return wrap.scrollWidth - wrap.clientWidth; }
-    function updCount() {
-      if (!count || !cards.length) return;
-      var perView = Math.max(1, Math.round(wrap.clientWidth / step()));
-      var first = Math.min(cards.length, current() + 1);
-      var last = Math.min(cards.length, first + perView - 1);
-      count.textContent = (perView > 1 ? 'Foto ' + first + '–' + last : 'Foto ' + first) + ' di ' + cards.length;
+    // ── Logo: nella pagina iniziale riporta in cima senza ricaricare ──
+    var logo = document.querySelector('.hd-logo');
+    if (logo && location.pathname === '/') logo.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    // ── Menu di navigazione (telefono e tablet) ───────────────
+    var nav = document.querySelector('.nav'), navBtn = nav && nav.querySelector('.nav-btn');
+    if (navBtn) {
+      var setNav = function (open) { nav.classList.toggle('open', open); navBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      navBtn.addEventListener('click', function (e) { e.stopPropagation(); setNav(!nav.classList.contains('open')); });
+      document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) setNav(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); navBtn.focus(); } });
+      Array.prototype.forEach.call(nav.querySelectorAll('.nav-list a'), function (a) { a.addEventListener('click', function () { setNav(false); }); });
     }
-    if (wrap && cards.length) {
+
+    // ── Prima / dopo: frecce sotto le foto, contatore, ciclico ─
+    var wrap = document.getElementById('pd-carousel-wrapper');
+    var pdCards = wrap ? wrap.querySelectorAll('.pd-card') : [];
+    var count = document.querySelector('[data-pd-count]'), pdBar = document.querySelector('[data-pd-bar]');
+    function step() { return pdCards.length > 1 ? pdCards[1].offsetLeft - pdCards[0].offsetLeft : (pdCards.length ? pdCards[0].offsetWidth : 0); }
+    function maxLeft() { return wrap.scrollWidth - wrap.clientWidth; }
+    function perView() {
+      var cs = getComputedStyle(wrap), inner = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var gap = pdCards.length > 1 ? step() - pdCards[0].offsetWidth : 0;
+      return Math.max(1, Math.floor((inner + gap + 2) / (step() || 1)));
+    }
+    function current() { return wrap.scrollLeft >= maxLeft() - 4 ? Math.max(0, pdCards.length - perView()) : Math.round(wrap.scrollLeft / (step() || 1)); }
+    function updCount(idx) {
+      if (!count || !pdCards.length) return;
+      var pv = perView(), first = Math.min(pdCards.length, (typeof idx === 'number' ? idx : current()) + 1), last = Math.min(pdCards.length, first + pv - 1);
+      count.textContent = (pv > 1 ? 'Foto ' + first + '–' + last : 'Foto ' + first) + ' di ' + pdCards.length;
+      if (pdBar) pdBar.style.width = (last / pdCards.length * 100) + '%';
+    }
+    if (wrap && pdCards.length) {
       var prev = document.getElementById('pd-prev'), next = document.getElementById('pd-next');
-      if (prev) prev.addEventListener('click', function () {
-        if (wrap.scrollLeft <= 4) wrap.scrollTo({ left: maxLeft(), behavior: 'auto' });
-        else wrap.scrollBy({ left: -step(), behavior: 'smooth' });
-      });
-      if (next) next.addEventListener('click', function () {
-        if (wrap.scrollLeft >= maxLeft() - 4) wrap.scrollTo({ left: 0, behavior: 'auto' });
-        else wrap.scrollBy({ left: step(), behavior: 'smooth' });
-      });
-      var st;
-      wrap.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(updCount, 80); }, { passive: true });
+      // Le frecce ragionano per "pagina" di foto, non sulla posizione del momento:
+      // così anche con più clic veloci si arriva sempre alla pagina giusta.
+      var target = null, st;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var go = function (dir) {
+        var pv = perView(), maxFirst = Math.max(0, pdCards.length - pv);
+        var base = target === null ? current() : target;
+        if (dir > 0) target = base >= maxFirst ? 0 : Math.min(maxFirst, base + pv);
+        else target = base <= 0 ? maxFirst : Math.max(0, base - pv);
+        wrap.scrollTo({ left: Math.min(maxLeft(), pdCards[target].offsetLeft - pdCards[0].offsetLeft), behavior: calm ? 'auto' : 'smooth' });
+        updCount(target);
+        clearTimeout(st); st = setTimeout(function () { target = null; updCount(); }, 1200);
+      };
+      if (prev) prev.addEventListener('click', function () { go(-1); });
+      if (next) next.addEventListener('click', function () { go(1); });
+      wrap.addEventListener('scroll', function () {
+        clearTimeout(st);
+        st = setTimeout(function () { target = null; updCount(); }, 140);
+      }, { passive: true });
       window.addEventListener('resize', updCount);
       updCount();
     }
 
     // ── Foto ingrandibili (lightbox) ──────────────────────────
+    var cards = document.querySelectorAll('[data-lb]');
     var lb, lbImg, lbCap, idx = 0, lastFocus;
     function buildLb() {
       lb = document.createElement('div');
@@ -169,12 +197,16 @@
     }
     function show(i) {
       idx = (i + cards.length) % cards.length;
-      var c = cards[idx], img = c.querySelector('img'), ps = c.querySelectorAll('p');
-      lbImg.src = img.getAttribute('src');
+      var c = cards[idx], img = c.querySelector('img'), ps = c.querySelectorAll('p'), fig = c.closest ? c.closest('figure') : null, fc = fig ? fig.querySelector('figcaption') : null, t1, t2;
+      if (fc) { var fb = fc.querySelector('b'); t1 = fb ? fb.textContent : fc.textContent; t2 = fb ? fc.textContent.replace(fb.textContent, '').trim() : ''; }
+      else { t1 = ps[0] ? ps[0].textContent : ''; t2 = ps[1] ? ps[1].textContent : ''; }
+      lbImg.src = img.getAttribute('data-full') || img.getAttribute('src');
       lbImg.alt = img.getAttribute('alt') || '';
       lbCap.innerHTML = '';
-      lbCap.textContent = ps[0] ? ps[0].textContent : '';
-      if (ps[1]) { var sm = document.createElement('small'); sm.textContent = ps[1].textContent + ' · ' + (idx + 1) + ' di ' + cards.length; lbCap.appendChild(sm); }
+      lbCap.textContent = t1;
+      var extra = [t2, cards.length > 1 ? (idx + 1) + ' di ' + cards.length : ''].filter(Boolean).join(' · ');
+      if (extra) { var sm = document.createElement('small'); sm.textContent = extra; lbCap.appendChild(sm); }
+      var one = cards.length < 2; lb.querySelector('.lb-prev').hidden = one; lb.querySelector('.lb-next').hidden = one;
     }
     function openLb(i) {
       if (!lb) buildLb();

@@ -1,4 +1,26 @@
+# luigi-idraulico.it
+# Motori di ricerca e assistenti AI possono leggere tutto il sito.
+# Resta esclusa solo la cartella con i materiali pubblicitari.
+
 User-agent: *
+Allow: /
+Disallow: /ads/
+
+# Motori di ricerca e assistenti AI: accesso consentito in modo esplicito
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
 Allow: /
 Disallow: /ads/
 

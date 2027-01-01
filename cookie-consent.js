@@ -6,7 +6,7 @@
   'use strict';
   var KEY = 'lm_consent';
   var MAX_AGE = 180 * 24 * 3600 * 1000; // 6 mesi, poi si richiede di nuovo
-  var POLICY = 'privacy.html';
+  var POLICY = '/privacy.html';
   var PIXEL_ID = '1625986432269243';
 
   window.dataLayer = window.dataLayer || [];
@@ -78,14 +78,14 @@
     '#lm-cc .lm-row{display:flex;gap:10px}' +
     '#lm-cc button{font:700 14px/1 "Open Sans",system-ui,sans-serif;cursor:pointer;border-radius:10px;min-height:44px;padding:0 14px;border:2px solid #032D6E;background:#fff;color:#032D6E}' +
     '#lm-cc .lm-row button{flex:1}' +
-    '#lm-cc .lm-row button.lm-yes{background:#16a34a;border-color:#16a34a;color:#fff;box-shadow:0 6px 18px rgba(22,163,74,.35);font-size:15px}' +
+    '#lm-cc .lm-row button.lm-yes{background:#0F7A3D;border-color:#0F7A3D;color:#fff;box-shadow:0 6px 18px rgba(15,122,61,.35);font-size:15px}' +
     '#lm-cc .lm-row button.lm-yes:hover{background:#15803d;border-color:#15803d}' +
     '#lm-cc .lm-row button.lm-no{background:#fff;border-color:#cbd5e1;color:#334155}' +
     '#lm-cc .lm-row button.lm-no:hover{border-color:#94a3b8;background:#f8fafc}' +
     '#lm-cc .lm-luigi{display:flex;align-items:center;gap:12px;margin-bottom:10px}' +
     '#lm-cc .lm-luigi img{width:46px;height:46px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #032D6E;object-fit:cover;flex-shrink:0}' +
     '#lm-cc .lm-luigi h2{margin:0}' +
-    '#lm-cc button:focus-visible{outline:3px solid #E43808;outline-offset:2px}' +
+    '#lm-cc button:focus-visible{outline:3px solid #D13206;outline-offset:2px}' +
     '#lm-cc .lm-link{display:block;width:100%;margin-top:8px;border:0;background:none;color:#475569;text-decoration:underline;font-weight:600;min-height:44px}' +
     '#lm-cc .lm-opt{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #e2e8f0}' +
     '#lm-cc .lm-opt input{width:20px;height:20px;margin-top:2px;accent-color:#032D6E;flex-shrink:0}' +
@@ -115,7 +115,7 @@
     root.hidden = true;
     root.innerHTML =
       '<div data-v="main">' +
-        '<div class="lm-luigi"><img src="luigi-avatar.webp" alt="Luigi" width="46" height="46"><h2>Ciao, sono Luigi 👋</h2></div>' +
+        '<div class="lm-luigi"><img src="/luigi-avatar.webp" alt="Luigi" width="46" height="46"><h2>Ciao, sono Luigi 👋</h2></div>' +
         '<p><span class="lm-full">Uso i cookie di Google e di Facebook per capire quante persone visitano il sito e se le mie pubblicità servono davvero. Così non butto soldi in annunci inutili. Non li uso per altro e non vendo i tuoi dati a nessuno. Se accetti mi dai una bella mano; se non vuoi, il sito funziona uguale.</span><span class="lm-short">Uso i cookie di Google e Facebook solo per contare le visite e vedere se le mie pubblicità servono. Non vendo i tuoi dati; se dici no, il sito funziona uguale.</span> <a href="' + POLICY + '">Maggiori informazioni</a></p>' +
         '<div class="lm-row"><button type="button" class="lm-no" data-a="reject">No, grazie</button><button type="button" class="lm-yes" data-a="accept">✓ <span class="lm-vb">Va bene, accetto</span><span class="lm-ac">Accetto</span></button></div>' +
         '<button type="button" class="lm-link" data-a="custom">Scegli cosa accettare</button>' +
@@ -129,7 +129,8 @@
       '</div>';
     document.body.appendChild(root);
     root.addEventListener('click', function (e) {
-      var a = e.target && e.target.getAttribute && e.target.getAttribute('data-a');
+      var b = e.target && e.target.closest && e.target.closest('[data-a]');
+      var a = b && b.getAttribute('data-a');
       if (!a) return;
       if (a === 'accept') save(true, true);
       else if (a === 'reject') save(false, false);
