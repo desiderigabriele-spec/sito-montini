@@ -82,6 +82,7 @@
       if (!ok) return false;
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'form_lead', lead_source: d.source || 'form' });
+      if (window.lmContatto) window.lmContatto('modulo', 'modulo_inviato');
       if (window.lmTrack) window.lmTrack('Lead', { method: d.source || 'form' }, userData(d));
       return true;
     });
